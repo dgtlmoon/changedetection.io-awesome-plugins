@@ -1,0 +1,31 @@
+# The plugins of changedetection.io that are listed at https://changedetection.io/plugins and in the README.
+#
+# To add yours: add an entry at the end, put its pictures in screenshots/, and open a pull request.
+# CONTRIBUTING.md says what each line is. The README, thumbnails/, pictures/ and plugins.json are built from
+# this file when the pull request is merged, leave them as they are.
+
+plugins:
+  - id: osint
+    name: OSINT Reconnaissance
+    description: Monitor a domain or an IP address instead of a web page. DNS, WHOIS, TLS certificates, open ports, BGP and email security in one text report, with an alert when any of it changes.
+    author: Leigh Morresi and the changedetection.io contributors
+    repo: https://github.com/dgtlmoon/changedetection.io-osint-processor
+    pypi: changedetection.io-osint-processor
+    license: AGPL-3.0
+    type: processor
+    min_version: 0.53.1
+    # It scans ports and servers of the address it is given: not something the hosted service runs for its subscribers
+    self_hosted_only: true
+    features:
+      - DNS records (A, AAAA, MX, NS, TXT, SOA, CAA) and DNSSEC validation
+      - WHOIS registration, nameservers and the expiry date of the domain
+      - TLS certificates, cipher suites and known TLS vulnerabilities
+      - Email security, SPF, DMARC and DKIM records
+      - Open ports, SSH and SMTP server fingerprints
+      - BGP and ASN information, traceroute and OS detection
+      - HTTP fingerprint, headers, redirects, CDN and WAF detection
+      - SOCKS5 proxy support, with DNS resolved through the proxy
+    screenshots:
+      - A change to the DNS records and the network route of a domain, as changedetection.io shows it
+      - Adding a monitor with the OSINT Reconnaissance processor selected
+      - The OSINT settings of a monitor, where each scan is switched on or off

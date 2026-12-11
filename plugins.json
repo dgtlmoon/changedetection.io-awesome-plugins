@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "plugins": [
+    {
+      "id": "osint",
+      "name": "OSINT Reconnaissance",
+      "description": "Monitor a domain or an IP address instead of a web page. DNS, WHOIS, TLS certificates, open ports, BGP and email security in one text report, with an alert when any of it changes.",
+      "author": "Leigh Morresi and the changedetection.io contributors",
+      "repo": "https://github.com/dgtlmoon/changedetection.io-osint-processor",
+      "pypi": "changedetection.io-osint-processor",
+      "license": "AGPL-3.0",
+      "type": "processor",
+      "min_version": "0.53.1",
+      "self_hosted_only": true,
+      "features": [
+        "DNS records (A, AAAA, MX, NS, TXT, SOA, CAA) and DNSSEC validation",
+        "WHOIS registration, nameservers and the expiry date of the domain",
+        "TLS certificates, cipher suites and known TLS vulnerabilities",
+        "Email security, SPF, DMARC and DKIM records",
+        "Open ports, SSH and SMTP server fingerprints",
+        "BGP and ASN information, traceroute and OS detection",
+        "HTTP fingerprint, headers, redirects, CDN and WAF detection",
+        "SOCKS5 proxy support, with DNS resolved through the proxy"
+      ],
+      "install": "pip install changedetection.io-osint-processor",
+      "version": "0.0.7",
+      "page": "https://changedetection.io/plugins/osint",
+      "pictures": [
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/osint.png",
+          "caption": "A change to the DNS records and the network route of a domain, as changedetection.io shows it",
+          "width": 1061,
+          "height": 748,
+          "screenshot_sha256": "cb318148ffd70a08fa195638a6b94724f7a53ccb4524a561aedb462ff90dafa7"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/osint-2.png",
+          "caption": "Adding a monitor with the OSINT Reconnaissance processor selected",
+          "width": 882,
+          "height": 270,
+          "screenshot_sha256": "3393aa9f3a6de50379781cbfc9ce8ebf2782bed343b157110b48d3092ac951db"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/osint-3.png",
+          "caption": "The OSINT settings of a monitor, where each scan is switched on or off",
+          "width": 760,
+          "height": 1030,
+          "screenshot_sha256": "2b51fe49e5be3643391156ad06ecaac8e01a6cbafe7e0158c6422b89d4e9cef7"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/thumbnails/osint.png",
+      "screenshot_sha256": "cb318148ffd70a08fa195638a6b94724f7a53ccb4524a561aedb462ff90dafa7"
+    }
+  ]
+}

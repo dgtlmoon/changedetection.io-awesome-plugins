@@ -1,0 +1,103 @@
+name: Plugins
+
+# A pull request: plugins.yml and the pictures are checked, each plugin is installed into changedetection.io.
+# A push to master: the same, then thumbnails/, pictures/, plugins.json and the list in the README are built
+# and committed.
+# Every day: the same checks, for a plugin that a new changedetection.io broke or whose repository is gone,
+# and the same build, which is where a new release of a plugin gets its version into the list.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the list
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      packages: ${{ steps.packages.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml pillow
+      - run: python scripts/build.py --check --online
+      - name: The packages of the list
+        id: packages
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, yaml
+          plugins = yaml.safe_load(open('plugins.yml'))['plugins']
+          print('packages=' + json.dumps([{'id': p['id'], 'pypi': p['pypi']} for p in plugins]))
+          EOF
+
+  install:
+    name: Install ${{ matrix.plugin.id }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJson(needs.check.outputs.packages) }}
+    steps:
+      - name: changedetection.io starts with the plugin and loads it
+        env:
+          PLUGIN_PACKAGE: ${{ matrix.plugin.pypi }}
+        run: |
+          docker run -d --name cdio -p 5000:5000 -e EXTRA_PACKAGES="$PLUGIN_PACKAGE" dgtlmoon/changedetection.io:latest
+          up=no
+          for i in $(seq 1 240); do
+            if curl -sf -o /dev/null http://127.0.0.1:5000/; then echo "up after ${i}s"; up=yes; break; fi
+            sleep 1
+          done
+          if [ "$up" != yes ]; then echo "changedetection.io did not start"; docker logs cdio 2>&1 | tail -n 80; exit 1; fi
+          # The package says it is a plugin of changedetection.io (an entry point in the group the app reads),
+          # and what it names there can be imported next to the app
+          docker exec -e PLUGIN_PACKAGE="$PLUGIN_PACKAGE" cdio python3 -c '
+          import os, re, sys
+          from importlib.metadata import entry_points
+          def same(a, b):
+              return re.sub(r"[-_.]+", "-", a).lower() == re.sub(r"[-_.]+", "-", b).lower()
+          found = [e for e in entry_points(group="changedetectionio") if e.dist is not None and same(e.dist.name, os.environ["PLUGIN_PACKAGE"])]
+          if not found:
+              sys.exit("the package has no entry point in the group changedetectionio")
+          for e in found:
+              e.load()
+              print("loaded", e.name, "=", e.value)
+          ' || { docker logs cdio 2>&1 | tail -n 80; exit 1; }
+          # The app still answers with it loaded
+          curl -sf -o /dev/null http://127.0.0.1:5000/settings || { echo "the settings page does not answer"; docker logs cdio 2>&1 | tail -n 80; exit 1; }
+
+  build:
+    name: Build the README, pictures and plugins.json
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml pillow
+      - run: python scripts/build.py
+      - name: Commit what changed
+        run: |
+          git add README.md plugins.json thumbnails pictures
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build the list from plugins.yml"
+          git push
