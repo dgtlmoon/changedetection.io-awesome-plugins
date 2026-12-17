@@ -45,7 +45,6 @@ plugins:
       - New, removed and moved pages, with the old and the new address
       - Keeps the history, compare the sitemap and robots.txt between any two dates
       - Which search engines and AI crawlers are blocked, such as ChatGPT, Claude and Perplexity
-      - What a changed robots.txt rule means for your pages
       - Sitemaps that are invalid or can't be read, and pages in the sitemap that are blocked
       - Staging addresses, passwords in addresses and pages that look like spam
       - Sitemap Analyses tab with every page of the site in one searchable list
@@ -53,7 +52,9 @@ plugins:
       - Finds the sitemaps of a site by itself, also indexes, .xml.gz and text sitemaps
       - Three read-only MCP tools, to ask your AI assistant what changed and when
     screenshots:
-      - A friendly robot with a magnifying glass finds a new page in the XML of a sitemap
-      - The report of what changed, with new pages, removed pages, a new section and a blocked AI crawler
-      - Which search engines and AI crawlers can read the site, and what a block means
-      - The sitemap and robots.txt of a site compared between two dates
+      - Get an alert when a page is added to or removed from your website's sitemap
+      - "Sitemap analysis: see every page of your website, with 404 errors, redirects and response times"
+      - Compare your sitemap and robots.txt between any two dates to see which pages were added or removed
+      - Check which AI crawlers and search engines your robots.txt blocks, such as ChatGPT search
+      - "Monitor a sitemap.xml or robots.txt for changes: paste the address and press Enter"
+      - Choose which pages of the sitemap to monitor and which changes you get an alert for

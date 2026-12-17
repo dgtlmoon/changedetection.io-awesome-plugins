@@ -40,7 +40,7 @@ added to the list there and gets a page of its own at `changedetection.io/plugin
 | `type` | What it adds: `processor` (a new kind of monitor), `fetcher` (another way to fetch a page), `conditions`, `interface` (pages, settings, sidebar items) or `other`. |
 | `min_version` | Optional. The oldest changedetection.io it works with, such as `0.71.2`. |
 | `features` | Optional. What it does as a list, 12 lines at most, 90 characters each. Shown on the plugin's page. |
-| `screenshots` | 1 to 4 lines. Each says what one picture shows, 120 characters at most (it is the caption and the alternative text of the picture). |
+| `screenshots` | 1 to 6 lines. Each says what one picture shows, 120 characters at most. It is the caption, the alternative text and the file name of the picture on the website, so use the words somebody would search for, and say what the reader gets from it, not what is drawn. |
 | `self_hosted_only` | Not for a pull request: set by the maintainers on a plugin that the hosted changedetection.io service does not offer. |
 | `saas_included` | Not for a pull request: set by the maintainers on a plugin that comes with the paid hosted changedetection.io service. |
 
@@ -55,8 +55,9 @@ you have more to say about yours than fits here, say so in the pull request.
 ## The pictures
 
 - One PNG for each line of `screenshots`: `screenshots/<id>.png` for the first line, `screenshots/<id>-2.png`
-  for the second, then `-3` and `-4`.
-- Each 700 pixels wide or more and under 1.5 MB.
+  for the second, then `-3` up to `-6`.
+- Each 700 pixels wide or more and under 1.5 MB. 2000 pixels or more is sharp on every screen.
+- The app itself, without a window or a background drawn around it: the website puts a window around each picture.
 - The first one is the picture in the list, shown whole at any shape up to 16:10. A taller one loses its
   bottom there (on the plugin's own page it is shown whole).
 - No addresses, names or anything else of yours that should not be public.

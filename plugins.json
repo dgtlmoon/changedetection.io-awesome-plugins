@@ -68,7 +68,6 @@
         "New, removed and moved pages, with the old and the new address",
         "Keeps the history, compare the sitemap and robots.txt between any two dates",
         "Which search engines and AI crawlers are blocked, such as ChatGPT, Claude and Perplexity",
-        "What a changed robots.txt rule means for your pages",
         "Sitemaps that are invalid or can't be read, and pages in the sitemap that are blocked",
         "Staging addresses, passwords in addresses and pages that look like spam",
         "Sitemap Analyses tab with every page of the site in one searchable list",
@@ -82,31 +81,45 @@
       "pictures": [
         {
           "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/sitemap-robots-monitor.png",
-          "caption": "A friendly robot with a magnifying glass finds a new page in the XML of a sitemap",
+          "caption": "Get an alert when a page is added to or removed from your website's sitemap",
           "width": 1280,
           "height": 800,
           "screenshot_sha256": "982b384a84a9ee070b8eec070a5d48e06a01deed428aa01799dd65ca8673ebd8"
         },
         {
           "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/sitemap-robots-monitor-2.png",
-          "caption": "The report of what changed, with new pages, removed pages, a new section and a blocked AI crawler",
-          "width": 1280,
-          "height": 363,
-          "screenshot_sha256": "d314182da7a3fb676f1eee1ceccd4cd5041bf362139eaf271565f399d64de435"
+          "caption": "Sitemap analysis: see every page of your website, with 404 errors, redirects and response times",
+          "width": 1911,
+          "height": 1849,
+          "screenshot_sha256": "4b04fd32aff27e85521df17d82ce2437356a526f4a98d8d97df6c4ae71ffbccb"
         },
         {
           "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/sitemap-robots-monitor-3.png",
-          "caption": "Which search engines and AI crawlers can read the site, and what a block means",
-          "width": 1280,
-          "height": 363,
-          "screenshot_sha256": "a8d079c463f68a391040c7b8cf7641dbeda713a7e5103e33e810aec79998bdc8"
+          "caption": "Compare your sitemap and robots.txt between any two dates to see which pages were added or removed",
+          "width": 2240,
+          "height": 1730,
+          "screenshot_sha256": "a092ddbb39ff1f02fa78eafbd7b2b088b19d96ab55bba419b7615bf296ea37d6"
         },
         {
           "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/sitemap-robots-monitor-4.png",
-          "caption": "The sitemap and robots.txt of a site compared between two dates",
-          "width": 1280,
-          "height": 724,
-          "screenshot_sha256": "80a23327798672472c5e6ba83822e6d70ffc7053566a080a3b1abd346191e140"
+          "caption": "Check which AI crawlers and search engines your robots.txt blocks, such as ChatGPT search",
+          "width": 2220,
+          "height": 516,
+          "screenshot_sha256": "38626ab5513b57b1d196699dd6d2912a286af298f708ec5ad4c4d82f111ef570"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/sitemap-robots-monitor-5.png",
+          "caption": "Monitor a sitemap.xml or robots.txt for changes: paste the address and press Enter",
+          "width": 2154,
+          "height": 1154,
+          "screenshot_sha256": "d88bf83e9cf3d386cd311505e1998d312a683e4c9627edcabbcdd19c367cc68c"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/sitemap-robots-monitor-6.png",
+          "caption": "Choose which pages of the sitemap to monitor and which changes you get an alert for",
+          "width": 2220,
+          "height": 1632,
+          "screenshot_sha256": "59fadcc70381428f964435417008191076446d00a5b9140d708d6cb0caf9a172"
         }
       ],
       "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/thumbnails/sitemap-robots-monitor.png",

@@ -25,10 +25,10 @@ RAW = 'https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plu
 SITE = 'https://changedetection.io/plugins'
 
 THUMBNAIL_SIZE = (640, 400)     # width, and the most height: the picture in the list
-PICTURE_SIZE = (1280, 1600)     # the most width and the most height: the pictures on the plugin's own page
+PICTURE_SIZE = (2400, 3000)     # the most width and the most height: the pictures on the plugin's own page
 SCREENSHOT_MIN_WIDTH = 700
 SCREENSHOT_MAX_BYTES = 1_500_000
-MAX_SCREENSHOTS = 4
+MAX_SCREENSHOTS = 6
 
 README_START, README_END = '<!-- plugins:start -->', '<!-- plugins:end -->'
 
