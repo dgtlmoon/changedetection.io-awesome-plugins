@@ -36,6 +36,9 @@ page of each plugin says.
 A plugin marked **self-hosted only** is for an installation of your own. It is not part of
 changedetection.io itself and not offered on the hosted service.
 
+A plugin marked **included in the hosted service** comes with a paid subscription at
+[changedetection.io](https://changedetection.io), there is nothing to install.
+
 ## Before you install one
 
 A plugin is code, and changedetection.io loads it when it starts: it can do whatever changedetection.io

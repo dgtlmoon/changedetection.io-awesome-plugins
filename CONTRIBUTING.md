@@ -42,6 +42,7 @@ added to the list there and gets a page of its own at `changedetection.io/plugin
 | `features` | Optional. What it does as a list, 12 lines at most, 90 characters each. Shown on the plugin's page. |
 | `screenshots` | 1 to 4 lines. Each says what one picture shows, 120 characters at most (it is the caption and the alternative text of the picture). |
 | `self_hosted_only` | Not for a pull request: set by the maintainers on a plugin that the hosted changedetection.io service does not offer. |
+| `saas_included` | Not for a pull request: set by the maintainers on a plugin that comes with the paid hosted changedetection.io service. |
 
 The version of the plugin is not in the entry: it is read from pypi.org every day, a new release shows
 in the list without a pull request.

@@ -29,3 +29,31 @@ plugins:
       - A change to the DNS records and the network route of a domain, as changedetection.io shows it
       - Adding a monitor with the OSINT Reconnaissance processor selected
       - The OSINT settings of a monitor, where each scan is switched on or off
+
+  - id: sitemap-robots-monitor
+    name: Sitemap & robots.txt Monitor
+    description: Watch the sitemap and robots.txt of any website. Tells you in plain words which pages are new, removed or moved, what is wrong, and which search engines and AI crawlers are blocked.
+    author: Leigh Morresi and the changedetection.io contributors
+    repo: https://github.com/dgtlmoon/changedetection.io-sitemap-robots-monitor
+    pypi: changedetection.io-sitemap-robots-monitor
+    license: Apache-2.0
+    type: processor
+    min_version: 0.71.4
+    # Comes with the paid hosted service
+    saas_included: true
+    features:
+      - New, removed and moved pages, with the old and the new address
+      - Keeps the history, compare the sitemap and robots.txt between any two dates
+      - Which search engines and AI crawlers are blocked, such as ChatGPT, Claude and Perplexity
+      - What a changed robots.txt rule means for your pages
+      - Sitemaps that are invalid or can't be read, and pages in the sitemap that are blocked
+      - Staging addresses, passwords in addresses and pages that look like spam
+      - Sitemap Analyses tab with every page of the site in one searchable list
+      - Can open the pages to find the ones that don't work, off by default
+      - Finds the sitemaps of a site by itself, also indexes, .xml.gz and text sitemaps
+      - Three read-only MCP tools, to ask your AI assistant what changed and when
+    screenshots:
+      - A friendly robot with a magnifying glass finds a new page in the XML of a sitemap
+      - The report of what changed, with new pages, removed pages, a new section and a blocked AI crawler
+      - Which search engines and AI crawlers can read the site, and what a block means
+      - The sitemap and robots.txt of a site compared between two dates

@@ -33,7 +33,7 @@ MAX_SCREENSHOTS = 4
 README_START, README_END = '<!-- plugins:start -->', '<!-- plugins:end -->'
 
 REQUIRED = ('id', 'name', 'description', 'author', 'repo', 'pypi', 'license', 'type', 'screenshots')
-OPTIONAL = ('min_version', 'self_hosted_only', 'features')
+OPTIONAL = ('min_version', 'self_hosted_only', 'saas_included', 'features')
 MAX_LENGTH = {'name': 40, 'description': 200, 'author': 80, 'license': 60}
 MAX_FEATURES, MAX_FEATURE_LENGTH, MAX_CAPTION_LENGTH = 12, 90, 120
 
@@ -115,8 +115,11 @@ def check(plugins, online=False):
         if version is not None and not re.fullmatch(r'\d+\.\d+\.\d+', str(version)):
             problems.append(f'{where}: "min_version" is a changedetection.io version such as 0.71.2')
 
-        if plugin.get('self_hosted_only') not in (None, True, False):
-            problems.append(f'{where}: "self_hosted_only" is true or false')
+        for key in ('self_hosted_only', 'saas_included'):
+            if plugin.get(key) not in (None, True, False):
+                problems.append(f'{where}: "{key}" is true or false')
+        if plugin.get('self_hosted_only') is True and plugin.get('saas_included') is True:
+            problems.append(f'{where}: "self_hosted_only" and "saas_included" cannot both be true')
 
         features = plugin.get('features')
         if features is not None:
@@ -237,6 +240,8 @@ def build(plugins):
             'min_version': str(plugin['min_version']) if plugin.get('min_version') else None,
             # Not offered on the hosted changedetection.io service, only for an installation of your own
             'self_hosted_only': bool(plugin.get('self_hosted_only')),
+            # Comes with the paid hosted changedetection.io service, nothing to install there
+            'saas_included': bool(plugin.get('saas_included')),
             'features': list(plugin.get('features') or []),
             'install': f"pip install {plugin['pypi']}",
             # Of the plugin itself, asked from pypi.org at each build (every day). The last known one when PyPI does not answer.
@@ -294,6 +299,8 @@ def readme_list(plugins):
         facts.append(plugin['license'])
         if plugin['self_hosted_only']:
             facts.append('self-hosted only')
+        if plugin['saas_included']:
+            facts.append('**included in the [hosted service](https://changedetection.io)**')
         text = [
             f'**[{plugin["name"]}]({plugin["page"]})**' + (f' {plugin["version"]}' if plugin['version'] else '') + f' by {plugin["author"]}',
             plugin['description'],
