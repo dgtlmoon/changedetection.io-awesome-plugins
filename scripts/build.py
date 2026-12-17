@@ -302,7 +302,7 @@ def readme_list(plugins):
         if plugin['saas_included']:
             facts.append('**included in the [hosted service](https://changedetection.io)**')
         text = [
-            f'**[{plugin["name"]}]({plugin["page"]})**' + (f' {plugin["version"]}' if plugin['version'] else '') + f' by {plugin["author"]}',
+            f'**[{plugin["name"]}]({plugin["page"]})**',
             plugin['description'],
             ' · '.join(facts),
             f'`{plugin["install"]}`',
