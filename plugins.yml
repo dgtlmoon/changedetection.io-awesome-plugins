@@ -58,3 +58,29 @@ plugins:
       - Check which AI crawlers and search engines your robots.txt blocks, such as ChatGPT search
       - "Monitor a sitemap.xml or robots.txt for changes: paste the address and press Enter"
       - Choose which pages of the sitemap to monitor and which changes you get an alert for
+
+  - id: firecrawl
+    name: Firecrawl Fetcher
+    description: For tough to fetch web-pages, such as the ones that answer 403 Access denied. Gets the page through Firecrawl, with screenshots, the Visual Selector and prices for restock monitors.
+    author: Leigh Morresi and the changedetection.io contributors
+    repo: https://github.com/dgtlmoon/changedetection.io-firecrawl-fetcher
+    pypi: changedetection.io-firecrawl-fetcher
+    license: Apache-2.0
+    type: fetcher
+    min_version: 0.71.4
+    # Comes with the paid hosted service
+    saas_included: true
+    features:
+      - Fetches most shops and other websites that answer a monitor with 403 or 429
+      - Full page screenshots and the Visual Selector work as with a built-in browser
+      - A blocked monitor offers Firecrawl in the list, one click to its fetch method
+      - Can switch a monitor to Firecrawl by itself when a website refuses it, off by default
+      - Prices for restock monitors on shops that publish none in the page, such as Amazon
+      - Firecrawl page in the sidebar with the credits left, checks per day and per monitor
+      - Warns in the sidebar when the credits run low, a monitor says so when they are out
+      - Fetch from the country you choose, one Firecrawl credit for each check
+      - Two read-only MCP tools, to ask your AI assistant how many credits are left
+    screenshots:
+      - "Monitor tough to fetch web-pages: the Firecrawl page shows the credits left and the checks per day"
+      - A monitor that got 403 Access denied offers Enable Firecrawl in the list of monitors
+      - Switch a blocked monitor to Firecrawl automatically, and get prices from shops such as Amazon
