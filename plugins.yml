@@ -61,7 +61,7 @@ plugins:
 
   - id: firecrawl
     name: Firecrawl Fetcher
-    description: Monitor websites that block other browsers with 403 Access denied. Fetches the page through Firecrawl, with screenshots, the Visual Selector and prices for restock monitors.
+    description: For tough to fetch web-pages, such as the ones that answer 403 Access denied. Gets the page through Firecrawl, with screenshots, the Visual Selector and prices for restock monitors.
     author: Leigh Morresi and the changedetection.io contributors
     repo: https://github.com/dgtlmoon/changedetection.io-firecrawl-fetcher
     pypi: changedetection.io-firecrawl-fetcher
@@ -71,7 +71,7 @@ plugins:
     # Comes with the paid hosted service
     saas_included: true
     features:
-      - Gets past the bot protection of most shops and other websites that answer 403 or 429
+      - Fetches most shops and other websites that answer a monitor with 403 or 429
       - Full page screenshots and the Visual Selector work as with a built-in browser
       - A blocked monitor offers Firecrawl in the list, one click to its fetch method
       - Can switch a monitor to Firecrawl by itself when a website refuses it, off by default
@@ -81,6 +81,6 @@ plugins:
       - Fetch from the country you choose, one Firecrawl credit for each check
       - Two read-only MCP tools, to ask your AI assistant how many credits are left
     screenshots:
-      - "Monitor websites that block bots: the Firecrawl page shows the credits left and the checks per day"
+      - "Monitor tough to fetch web-pages: the Firecrawl page shows the credits left and the checks per day"
       - A monitor that got 403 Access denied offers Enable Firecrawl in the list of monitors
       - Switch a blocked monitor to Firecrawl automatically, and get prices from shops such as Amazon
