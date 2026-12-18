@@ -124,6 +124,58 @@
       ],
       "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/thumbnails/sitemap-robots-monitor.png",
       "screenshot_sha256": "982b384a84a9ee070b8eec070a5d48e06a01deed428aa01799dd65ca8673ebd8"
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl Fetcher",
+      "description": "For tough to fetch web-pages, such as the ones that answer 403 Access denied. Gets the page through Firecrawl, with screenshots, the Visual Selector and prices for restock monitors.",
+      "author": "Leigh Morresi and the changedetection.io contributors",
+      "repo": "https://github.com/dgtlmoon/changedetection.io-firecrawl-fetcher",
+      "pypi": "changedetection.io-firecrawl-fetcher",
+      "license": "Apache-2.0",
+      "type": "fetcher",
+      "min_version": "0.71.4",
+      "self_hosted_only": false,
+      "saas_included": true,
+      "features": [
+        "Fetches most shops and other websites that answer a monitor with 403 or 429",
+        "Full page screenshots and the Visual Selector work as with a built-in browser",
+        "A blocked monitor offers Firecrawl in the list, one click to its fetch method",
+        "Can switch a monitor to Firecrawl by itself when a website refuses it, off by default",
+        "Prices for restock monitors on shops that publish none in the page, such as Amazon",
+        "Firecrawl page in the sidebar with the credits left, checks per day and per monitor",
+        "Warns in the sidebar when the credits run low, a monitor says so when they are out",
+        "Fetch from the country you choose, one Firecrawl credit for each check",
+        "Two read-only MCP tools, to ask your AI assistant how many credits are left"
+      ],
+      "install": "pip install changedetection.io-firecrawl-fetcher",
+      "version": "0.0.3",
+      "page": "https://changedetection.io/plugins/firecrawl",
+      "pictures": [
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/firecrawl.png",
+          "caption": "Monitor tough to fetch web-pages: the Firecrawl page shows the credits left and the checks per day",
+          "width": 1164,
+          "height": 728,
+          "screenshot_sha256": "f014123714e548dc9d5398cab7bd2a9e00192e1db3beccf2898c7ad499c99110"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/firecrawl-2.png",
+          "caption": "A monitor that got 403 Access denied offers Enable Firecrawl in the list of monitors",
+          "width": 1406,
+          "height": 342,
+          "screenshot_sha256": "6d94a66e4b36583f71246497163086ca9d79fc60c05f41d7581e0d3677f0356f"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/pictures/firecrawl-3.png",
+          "caption": "Switch a blocked monitor to Firecrawl automatically, and get prices from shops such as Amazon",
+          "width": 1098,
+          "height": 240,
+          "screenshot_sha256": "1b75fa074d96b28fb326736577108de6c353e2fb66dc51e0a1c023ed15044967"
+        }
+      ],
+      "thumbnail": "https://raw.githubusercontent.com/dgtlmoon/changedetection.io-awesome-plugins/master/thumbnails/firecrawl.png",
+      "screenshot_sha256": "f014123714e548dc9d5398cab7bd2a9e00192e1db3beccf2898c7ad499c99110"
     }
   ]
 }
