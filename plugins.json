@@ -24,7 +24,7 @@
         "SOCKS5 proxy support, with DNS resolved through the proxy"
       ],
       "install": "pip install changedetection.io-osint-processor",
-      "version": "0.0.7",
+      "version": "0.0.8",
       "page": "https://changedetection.io/plugins/osint",
       "pictures": [
         {
