@@ -149,7 +149,7 @@
         "Two read-only MCP tools, to ask your AI assistant how many credits are left"
       ],
       "install": "pip install changedetection.io-firecrawl-fetcher",
-      "version": "0.0.3",
+      "version": "0.0.5",
       "page": "https://changedetection.io/plugins/firecrawl",
       "pictures": [
         {
