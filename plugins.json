@@ -76,7 +76,7 @@
         "Three read-only MCP tools, to ask your AI assistant what changed and when"
       ],
       "install": "pip install changedetection.io-sitemap-robots-monitor",
-      "version": "0.0.1",
+      "version": "0.0.2",
       "page": "https://changedetection.io/plugins/sitemap-robots-monitor",
       "pictures": [
         {
