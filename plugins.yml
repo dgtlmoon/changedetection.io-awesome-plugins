@@ -84,3 +84,23 @@ plugins:
       - "Monitor tough to fetch web-pages: the Firecrawl page shows the credits left and the checks per day"
       - A monitor that got 403 Access denied offers Enable Firecrawl in the list of monitors
       - Switch a blocked monitor to Firecrawl automatically, and get prices from shops such as Amazon
+
+  - id: scrapefold
+    name: Scrapefold Fetcher
+    description: For pages that answer the basic fetcher with a block page. Tries a plain request, then a local client with a browser TLS fingerprint. No API key and no paid service.
+    author: Mihailorama and the Scrapefold contributors
+    repo: https://github.com/Mihailorama/scrapefold
+    pypi: scrapefold
+    license: MIT
+    type: fetcher
+    min_version: 0.71.5
+    features:
+      - Tries a plain HTTP request first, then a client with the TLS fingerprint of a browser
+      - Renders pages that need JavaScript with a local Lightpanda browser, off by default
+      - Treats a challenge page served with HTTP 200 as an error, not as a change of the page
+      - Returns the HTML, so CSS and XPath filters work as with the built-in fetchers
+      - Runs on your server only, with no API keys and no requests to paid services
+      - One setting, CDIO_SCRAPEFOLD_ENGINES, chooses which engines a check may use
+    screenshots:
+      - Choose Scrapefold as the fetch method of a monitor, next to the basic HTTP client and Chrome
+      - The text of a monitored page fetched by Scrapefold, ready for filters and change alerts
